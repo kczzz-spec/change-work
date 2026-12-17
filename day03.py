@@ -3,17 +3,35 @@
 # 步驟 2: read_lines(path) 用 yield 逐行給出；
 #         count_keyword(path, keyword) -> tuple[int, int] 統計總行數與含關鍵字行數
 #         全程不 read() 整檔、不把檔案全載入記憶體
-# 步驟 3: 用 tracemalloc 或簡單 print 比較 list(open(...)) 與 generator 的記憶體差異，記一個數字
-# 完成標準: 統計正確；能講出 generator 是 lazy evaluation、
-#           什麼時候不該用（需要隨機存取／重複迭代時）
+# 步驟 3: 比較 list(open(...)) 與 generator 的記憶體差異
+# 結果: assert (100000, 1000) pass；list=800984 bytes, generator=232 bytes
+
+import sys
 
 def read_lines(path):
-    # TODO: yield 逐行給出
-    pass
+    with open(path, "r", encoding="utf-8") as f:
+        for line in f:
+            yield line
 
 def count_keyword(path, keyword):
-    # TODO: 回傳 (total, keyword_count)
-    pass
+    total = 0
+    count = 0
+    for line in read_lines(path):
+        total += 1
+        if keyword in line:
+            count += 1
+    return total, count
 
-# assert count_keyword("comments.txt", "退款") == (100000, 1000)
-# print('pass')
+with open("comments.txt", "w", encoding="utf-8") as f:
+    for i in range(100000):
+        if i % 100 == 0:
+            f.write("我要退款\n")
+        else:
+            f.write("你好我是\n")
+
+assert count_keyword("comments.txt", "退款") == (100000, 1000)
+print("pass")
+
+lines = list(open("comments.txt", encoding="utf-8"))
+print("list:", sys.getsizeof(lines))
+print("generator:", sys.getsizeof(read_lines("comments.txt")))
