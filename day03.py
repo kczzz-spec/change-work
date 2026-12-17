@@ -1,15 +1,19 @@
-# Day 03: generator 與串流處理
-# 題目 1: stream_stats(lines) 回傳 (行數, 含 'error' 的行數), 只能走一遍
-# 題目 2: chunked(iterable, n) generator, 每次 yield 一批 n 個
+# Day 03: generator 與串流處理（與 90 天空間同日任務一致）
+# 步驟 1: 產生 comments.txt 共 100000 行，每 100 行有 1 行含「退款」
+# 步驟 2: read_lines(path) 用 yield 逐行給出；
+#         count_keyword(path, keyword) -> tuple[int, int] 統計總行數與含關鍵字行數
+#         全程不 read() 整檔、不把檔案全載入記憶體
+# 步驟 3: 用 tracemalloc 或簡單 print 比較 list(open(...)) 與 generator 的記憶體差異，記一個數字
+# 完成標準: 統計正確；能講出 generator 是 lazy evaluation、
+#           什麼時候不該用（需要隨機存取／重複迭代時）
 
-def stream_stats(lines):
-    # TODO
+def read_lines(path):
+    # TODO: yield 逐行給出
     pass
 
-def chunked(iterable, n):
-    # TODO
+def count_keyword(path, keyword):
+    # TODO: 回傳 (total, keyword_count)
     pass
 
-# assert stream_stats(iter(['ok','error x','fine','error'])) == (4, 2)
-# assert list(chunked(range(7), 3)) == [[0,1,2],[3,4,5],[6]]
+# assert count_keyword("comments.txt", "退款") == (100000, 1000)
 # print('pass')
